@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Regional Food Analysis - AllerMap">
+    <title>Regional Analysis - AllerMap</title>
+    
+    <!-- Load CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="dashboard.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                AllerMap
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="regional-analysis.html" class="nav-link active">Regional Analysis</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Feature Hero Section -->
+    <section class="feature-hero regional-hero">
+        <div class="hero-gradient-bg"></div>
+        <div class="hero-shapes"></div>
+        <div class="floating-particles" id="regionalParticles"></div>
+        
+        <div class="container">
+            <div class="feature-hero-content">
+                <div class="hero-badge regional">Geographic Data</div>
+                <h1 class="feature-hero-title">
+                    Regional Food<br>
+                    <span class="gradient-text green">Analysis</span>
+                </h1>
+                <p class="feature-hero-description">
+                    Explore allergen patterns across different regions in India. Analyze local food crops, 
+                    traditional diets, and population-specific allergen prevalence with interactive maps.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <div class="stat-value">28</div>
+                        <div class="stat-label">States Covered</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">1000+</div>
+                        <div class="stat-label">Food Items</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">500+</div>
+                        <div class="stat-label">Allergens Tracked</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="document.querySelector('.india-map').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-map-marked-alt"></i>
+                        Explore Map
+                    </button>
+                    <button class="btn btn-secondary btn-lg">
+                        <i class="fas fa-chart-bar"></i>
+                        View Reports
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regional Map Section -->
+    <section class="about-section" style="background: white; padding: 80px 0;">
+        <div class="container">
+            <div class="regional-interface">
+                <div class="map-header">
+                    <h2 class="section-title">Interactive Regional Map</h2>
+                    <p class="about-description">
+                        Click on any state to explore detailed allergen data and regional food patterns
+                    </p>
+                </div>
+                
+                <div class="map-container">
+                    <div class="india-map">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marked-alt map-icon"></i>
+                            <h3>Interactive India Map</h3>
+                            <p>Click on states to explore regional allergen data</p>
+                            <div class="map-stats">
+                                <div class="map-stat">
+                                    <span class="stat-number">28</span>
+                                    <span class="stat-label">States Covered</span>
+                                </div>
+                                <div class="map-stat">
+                                    <span class="stat-number">1000+</span>
+                                    <span class="stat-label">Food Items</span>
+                                </div>
+                                <div class="map-stat">
+                                    <span class="stat-number">500+</span>
+                                    <span class="stat-label">Allergens Tracked</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="region-selector">
+                        <h4>Quick Region Selection</h4>
+                        <div class="region-buttons">
+                            <button class="region-btn active" onclick="selectRegion('north')">
+                                <i class="fas fa-mountain"></i>
+                                North India
+                            </button>
+                            <button class="region-btn" onclick="selectRegion('south')">
+                                <i class="fas fa-leaf"></i>
+                                South India
+                            </button>
+                            <button class="region-btn" onclick="selectRegion('east')">
+                                <i class="fas fa-fish"></i>
+                                East India
+                            </button>
+                            <button class="region-btn" onclick="selectRegion('west')">
+                                <i class="fas fa-wheat-awn"></i>
+                                West India
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regional Data Section -->
+    <section class="results-section" style="padding: 80px 0; background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">Regional Allergen Data</h2>
+            <div class="regional-data-grid">
+                <div class="data-card">
+                    <div class="data-header">
+                        <i class="fas fa-wheat-awn"></i>
+                        <h3>Cereal Allergens</h3>
+                    </div>
+                    <div class="data-content">
+                        <div class="allergen-item">
+                            <span class="allergen-name">Wheat</span>
+                            <div class="prevalence-bar">
+                                <div class="prevalence-fill" style="width: 85%"></div>
+                                <span class="prevalence-value">85%</span>
+                            </div>
+                        </div>
+                        <div class="allergen-item">
+                            <span class="allergen-name">Rice</span>
+                            <div class="prevalence-bar">
+                                <div class="prevalence-fill" style="width: 65%"></div>
+                                <span class="prevalence-value">65%</span>
+                            </div>
+                        </div>
+                        <div class="allergen-item">
+                            <span class="allergen-name">Barley</span>
+                            <div class="prevalence-bar">
+                                <div class="prevalence-fill" style="width: 45%"></div>
+                                <span class="prevalence-value">45%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="data-card">
+                    <div class="data-header">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Legume Allergens</h3>
+                    </div>
+                    <div class="data-content">
+                        <div class="allergen-item">
+                            <span class="allergen-name">Peanuts</span>
+                            <div class="prevalence-bar">
+                                <div class="prevalence-fill" style="width: 75%"></div>
+                                <span class="prevalence-value">75%</span>
+                            </div>
+                        </div>
+                        <div class="allergen-item">
+                            <span class="allergen-name">Soybeans</span>
+                            <div class="prevalence-bar">
+                                <div class="prevalence-fill" style="width: 55%"></div>
+                                <span class="prevalence-value">55%</span>
+                            </div>
+                        </div>
+                        <div class="allergen-item">
+                            <span class="allergen-name">Lentils</span>
+                            <div class="prevalence-bar">
+                                <div class="prevalence-fill" style="width: 40%"></div>
+                                <span class="prevalence-value">40%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="data-card">
+                    <div class="data-header">
+                        <i class="fas fa-pepper-hot"></i>
+                        <h3>Spice Allergens</h3>
+                    </div>
+                    <div class="data-content">
+                        <div class="allergen-item">
+                            <span class="allergen-name">Mustard</span>
+                            <div class="prevalence-bar">
+                                <div class="prevalence-fill" style="width: 60%"></div>
+                                <span class="prevalence-value">60%</span>
+                            </div>
+                        </div>
+                        <div class="allergen-item">
+                            <span class="allergen-name">Sesame</span>
+                            <div class="prevalence-bar">
+                                <div class="prevalence-fill" style="width: 50%"></div>
+                                <span class="prevalence-value">50%</span>
+                            </div>
+                        </div>
+                        <div class="allergen-item">
+                            <span class="allergen-name">Coriander</span>
+                            <div class="prevalence-bar">
+                                <div class="prevalence-fill" style="width: 30%"></div>
+                                <span class="prevalence-value">30%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AllerMap</h4>
+                    <p>Advanced tools for allergen prediction and analysis.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <a href="protein-analysis.html">Protein Analysis</a><br>
+                    <a href="regional-analysis.html">Regional Analysis</a><br>
+                    <a href="batch-processing.html">Batch Processing</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Account</h4>
+                    <a href="dashboard.html">Dashboard</a><br>
+                    <a href="profile.html">Profile</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/geometric-animations.js"></script>
+    <script>
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeFloatingParticles('regionalParticles');
+        });
+        
+        function selectRegion(region) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.region-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Update map data based on region
+            console.log('Selected region:', region);
+            // Here you would update the map and data visualization
+        }
+        
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <style>
+        .regional-interface {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .map-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .india-map {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .map-placeholder {
+            padding: 60px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent-green) 0%, #2d7d32 100%);
+            color: white;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .map-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .map-placeholder h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        
+        .map-placeholder p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .map-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .map-stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .region-selector {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+        
+        .region-selector h4 {
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+        
+        .region-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .region-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 2px solid var(--gray-200);
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .region-btn:hover {
+            border-color: var(--accent-green);
+            background: var(--light-bg);
+        }
+        
+        .region-btn.active {
+            border-color: var(--accent-green);
+            background: var(--accent-green);
+            color: white;
+        }
+        
+        .regional-data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .data-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .data-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .data-header i {
+            color: var(--accent-green);
+            font-size: 24px;
+        }
+        
+        .allergen-item {
+            margin-bottom: 20px;
+        }
+        
+        .allergen-name {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+        
+        .prevalence-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prevalence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-color));
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        
+        .prevalence-value {
+            position: absolute;
+            right: 8px;
+            top: -24px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .map-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .regional-data-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

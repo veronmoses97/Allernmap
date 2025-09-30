@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Community & Contributions - AllerMap">
+    <title>Community - AllerMap</title>
+    
+    <!-- Load CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="dashboard.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                AllerMap
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="protein-analysis.html" class="nav-link">Analysis</a>
+                <a href="community.html" class="nav-link active">Community</a>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Feature Hero Section -->
+    <section class="feature-hero community-hero">
+        <div class="hero-gradient-bg"></div>
+        <div class="hero-shapes"></div>
+        <div class="floating-particles" id="communityParticles"></div>
+        
+        <div class="container">
+            <div class="feature-hero-content">
+                <div class="hero-badge community">Collaborative</div>
+                <h1 class="feature-hero-title">
+                    Community &<br>
+                    <span class="gradient-text purple">Contributions</span>
+                </h1>
+                <p class="feature-hero-description">
+                    Join our global community of researchers and contribute to allergen discovery. Report new findings, 
+                    suggest allergens for curation, and collaborate with experts worldwide.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <div class="stat-value">2.8K+</div>
+                        <div class="stat-label">Active Researchers</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">1.2K+</div>
+                        <div class="stat-label">Contributions</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">5.6K+</div>
+                        <div class="stat-label">Discussions</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="document.querySelector('.forum-section').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-comments"></i>
+                        Join Discussion
+                    </button>
+                    <button class="btn btn-secondary btn-lg" onclick="document.querySelector('.contribution-section').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-lightbulb"></i>
+                        Suggest Allergen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Stats Section -->
+    <section class="about-section" style="background: white; padding: 80px 0;">
+        <div class="container">
+            <div class="community-stats">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-content">
+                            <span class="stat-number">2,847</span>
+                            <span class="stat-label">Active Researchers</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-lightbulb"></i>
+                        <div class="stat-content">
+                            <span class="stat-number">1,234</span>
+                            <span class="stat-label">Allergen Suggestions</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-comments"></i>
+                        <div class="stat-content">
+                            <span class="stat-number">5,678</span>
+                            <span class="stat-label">Forum Discussions</span>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-content">
+                            <span class="stat-number">892</span>
+                            <span class="stat-label">Verified Findings</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Community Interface -->
+    <section class="community-interface" style="padding: 80px 0; background: var(--light-bg);">
+        <div class="container">
+            <div class="interface-grid">
+                <!-- Forum Section -->
+                <div class="forum-section">
+                    <div class="section-header">
+                        <h2>Discussion Forum</h2>
+                        <p>Share findings and discuss allergen research with the community</p>
+                    </div>
+                    
+                    <div class="forum-categories">
+                        <div class="category-card active" onclick="selectCategory('recent')">
+                            <i class="fas fa-clock"></i>
+                            <div class="category-info">
+                                <h4>Recent Discussions</h4>
+                                <span class="post-count">156 posts</span>
+                            </div>
+                        </div>
+                        <div class="category-card" onclick="selectCategory('findings')">
+                            <i class="fas fa-search"></i>
+                            <div class="category-info">
+                                <h4>New Findings</h4>
+                                <span class="post-count">89 posts</span>
+                            </div>
+                        </div>
+                        <div class="category-card" onclick="selectCategory('help')">
+                            <i class="fas fa-question-circle"></i>
+                            <div class="category-info">
+                                <h4>Help & Support</h4>
+                                <span class="post-count">234 posts</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="forum-posts">
+                        <div class="post-item">
+                            <div class="post-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="post-content">
+                                <div class="post-header">
+                                    <h4>New allergen found in quinoa varieties</h4>
+                                    <span class="post-time">2 hours ago</span>
+                                </div>
+                                <p>Recent studies have identified a novel protein allergen in certain quinoa cultivars...</p>
+                                <div class="post-stats">
+                                    <span><i class="fas fa-thumbs-up"></i> 24</span>
+                                    <span><i class="fas fa-comments"></i> 8</span>
+                                    <span><i class="fas fa-eye"></i> 156</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="post-item">
+                            <div class="post-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="post-content">
+                                <div class="post-header">
+                                    <h4>Cross-reactivity patterns in tree nuts</h4>
+                                    <span class="post-time">5 hours ago</span>
+                                </div>
+                                <p>Analysis of cross-reactivity between different tree nut allergens shows interesting patterns...</p>
+                                <div class="post-stats">
+                                    <span><i class="fas fa-thumbs-up"></i> 18</span>
+                                    <span><i class="fas fa-comments"></i> 12</span>
+                                    <span><i class="fas fa-eye"></i> 203</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="post-item">
+                            <div class="post-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="post-content">
+                                <div class="post-header">
+                                    <h4>Regional variations in milk protein allergenicity</h4>
+                                    <span class="post-time">1 day ago</span>
+                                </div>
+                                <p>Comparative study of milk protein allergens across different geographical regions...</p>
+                                <div class="post-stats">
+                                    <span><i class="fas fa-thumbs-up"></i> 31</span>
+                                    <span><i class="fas fa-comments"></i> 15</span>
+                                    <span><i class="fas fa-eye"></i> 287</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="createNewPost()">
+                        <i class="fas fa-plus"></i>
+                        Create New Post
+                    </button>
+                </div>
+                
+                <!-- Contribution Section -->
+                <div class="contribution-section">
+                    <div class="section-header">
+                        <h2>Suggest an Allergen</h2>
+                        <p>Submit new allergen findings for expert curation</p>
+                    </div>
+                    
+                    <div class="suggestion-form">
+                        <div class="form-group">
+                            <label>Allergen Name</label>
+                            <input type="text" placeholder="Enter allergen name" id="allergenName">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Source Organism</label>
+                            <input type="text" placeholder="e.g., Triticum aestivum (wheat)" id="sourceOrganism">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Protein Sequence (FASTA)</label>
+                            <textarea placeholder=">Allergen_Name&#10;MKLLILTCLVAVALARPKHPIKHQGLPQEVLNENLLRFFVAPFPEVFGKEKVNEL..." id="proteinSequence" rows="4"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Evidence/References</label>
+                            <textarea placeholder="Provide scientific evidence, publications, or clinical observations..." id="evidence" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Severity Level</label>
+                            <select id="severityLevel">
+                                <option value="">Select severity</option>
+                                <option value="mild">Mild</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="severe">Severe</option>
+                                <option value="life-threatening">Life-threatening</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Geographic Region</label>
+                            <select id="region">
+                                <option value="">Select region</option>
+                                <option value="global">Global</option>
+                                <option value="asia">Asia</option>
+                                <option value="europe">Europe</option>
+                                <option value="americas">Americas</option>
+                                <option value="africa">Africa</option>
+                                <option value="oceania">Oceania</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-primary submit-suggestion-btn" onclick="submitSuggestion()">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit for Curation
+                        </button>
+                    </div>
+                    
+                    <div class="curation-info">
+                        <h4>Curation Process</h4>
+                        <div class="process-steps">
+                            <div class="step">
+                                <i class="fas fa-upload"></i>
+                                <span>Submit</span>
+                            </div>
+                            <div class="step">
+                                <i class="fas fa-search"></i>
+                                <span>Review</span>
+                            </div>
+                            <div class="step">
+                                <i class="fas fa-check"></i>
+                                <span>Validate</span>
+                            </div>
+                            <div class="step">
+                                <i class="fas fa-database"></i>
+                                <span>Add to DB</span>
+                            </div>
+                        </div>
+                        <p>All submissions undergo expert review and validation before being added to our database.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AllerMap</h4>
+                    <p>Advanced tools for allergen prediction and analysis.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <a href="protein-analysis.html">Protein Analysis</a><br>
+                    <a href="batch-processing.html">Batch Processing</a><br>
+                    <a href="community.html">Community</a><br>
+                    <a href="dashboard.html">Dashboard</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Account</h4>
+                    <a href="dashboard.html">Dashboard</a><br>
+                    <a href="../index.html">Home</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/geometric-animations.js"></script>
+    <script>
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeFloatingParticles('communityParticles');
+        });
+        
+        function selectCategory(category) {
+            // Remove active class from all categories
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Add active class to selected category
+            event.target.closest('.category-card').classList.add('active');
+            
+            // Update forum posts based on category
+            console.log('Selected category:', category);
+        }
+        
+        function createNewPost() {
+            // Show modal or navigate to post creation page
+            alert('Post creation interface would open here');
+        }
+        
+        function submitSuggestion() {
+            const allergenName = document.getElementById('allergenName').value;
+            const sourceOrganism = document.getElementById('sourceOrganism').value;
+            const proteinSequence = document.getElementById('proteinSequence').value;
+            const evidence = document.getElementById('evidence').value;
+            const severityLevel = document.getElementById('severityLevel').value;
+            const region = document.getElementById('region').value;
+            
+            if (!allergenName || !sourceOrganism || !proteinSequence || !evidence) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Simulate submission
+            const btn = document.querySelector('.submit-suggestion-btn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Thank you! Your allergen suggestion has been submitted for expert curation.');
+                
+                // Reset form
+                document.getElementById('allergenName').value = '';
+                document.getElementById('sourceOrganism').value = '';
+                document.getElementById('proteinSequence').value = '';
+                document.getElementById('evidence').value = '';
+                document.getElementById('severityLevel').value = '';
+                document.getElementById('region').value = '';
+                
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit for Curation';
+                btn.disabled = false;
+            }, 2000);
+        }
+        
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <style>
+        .community-stats {
+            margin-bottom: 40px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-item i {
+            font-size: 32px;
+            color: #9f7aea;
+        }
+        
+        .stat-number {
+            display: block;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .interface-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+        }
+        
+        .forum-section, .contribution-section {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-header {
+            margin-bottom: 30px;
+        }
+        
+        .section-header h2 {
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+        
+        .section-header p {
+            color: var(--text-secondary);
+        }
+        
+        .forum-categories {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .category-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            border-color: #9f7aea;
+        }
+        
+        .category-card.active {
+            border-color: #9f7aea;
+            background: rgba(159, 122, 234, 0.05);
+        }
+        
+        .category-card i {
+            font-size: 20px;
+            color: #9f7aea;
+        }
+        
+        .category-info h4 {
+            margin: 0 0 4px 0;
+            font-size: 16px;
+        }
+        
+        .post-count {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .forum-posts {
+            margin-bottom: 30px;
+        }
+        
+        .post-item {
+            display: flex;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .post-item:last-child {
+            border-bottom: none;
+        }
+        
+        .post-avatar i {
+            font-size: 40px;
+            color: var(--text-secondary);
+        }
+        
+        .post-content {
+            flex: 1;
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+        
+        .post-header h4 {
+            margin: 0;
+            font-size: 16px;
+            color: var(--text-color);
+        }
+        
+        .post-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .post-content p {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        
+        .post-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .post-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .suggestion-form {
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--gray-200);
+            border-radius: 8px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #9f7aea;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .submit-suggestion-btn {
+            width: 100%;
+            padding: 12px;
+        }
+        
+        .curation-info {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 12px;
+        }
+        
+        .curation-info h4 {
+            margin-bottom: 16px;
+            color: var(--text-color);
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+        
+        .step i {
+            font-size: 24px;
+            color: #9f7aea;
+        }
+        
+        .step span {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        .curation-info p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .interface-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .post-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .process-steps {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+        }
+    </style>
+</body>
+</html>

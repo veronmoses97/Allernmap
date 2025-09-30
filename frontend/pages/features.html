@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - AllerMap</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                AllerMap
+            </a>
+            <div class="nav-links">
+                <a href="../index.html#technology">Technology</a>
+                <a href="../index.html#about">About</a>
+                <a href="login.html" class="btn btn-secondary">Login</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Unique Animations -->
+    <section class="hero features-hero">
+        <div class="geometric-bg features-bg">
+            <!-- Floating DNA Strands -->
+            <div class="dna-strand strand-1"></div>
+            <div class="dna-strand strand-2"></div>
+            <div class="dna-strand strand-3"></div>
+            
+            <!-- Floating Molecules -->
+            <div class="floating-molecule mol-1"></div>
+            <div class="floating-molecule mol-2"></div>
+            <div class="floating-molecule mol-3"></div>
+            <div class="floating-molecule mol-4"></div>
+            <div class="floating-molecule mol-5"></div>
+            
+            <!-- Animated Particles -->
+            <div class="particle-field" id="particleField"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content features-content">
+                <div class="hero-subtitle">Powerful Tools</div>
+                <h1 class="hero-title features-title">
+                    Our Powerful
+                    <span style="color: #ffd700;">Features</span>
+                </h1>
+                <div class="accent-line"></div>
+                <p class="hero-description">
+                    Discover how AllerMap can transform your allergen research and analysis workflow with cutting-edge technology.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="features-grid">
+        <div class="container">
+            <!-- Feature 1 -->
+            <div class="feature-card" id="sequence-analysis">
+                <div class="feature-content">
+                    <div class="feature-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h2>Sequence Analysis</h2>
+                    <p>Advanced algorithms to analyze protein sequences and predict potential allergens with high accuracy.</p>
+                    <ul class="feature-list">
+                        <li>Comprehensive sequence database</li>
+                        <li>Real-time analysis</li>
+                        <li>Detailed reports</li>
+                    </ul>
+                </div>
+                <div class="feature-image">
+                    <img src="https://via.placeholder.com/500x350" alt="Sequence Analysis">
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card reverse" id="allergen-mapping">
+                <div class="feature-content">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h2>Allergen Mapping</h2>
+                    <p>Visualize allergen distribution and prevalence across different geographical regions.</p>
+                    <ul class="feature-list">
+                        <li>Interactive maps</li>
+                        <li>Regional allergen data</li>
+                        <li>Customizable views</li>
+                    </ul>
+                </div>
+                <div class="feature-image">
+                    <img src="https://via.placeholder.com/500x350" alt="Allergen Mapping">
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card" id="trend-analysis">
+                <div class="feature-content">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h2>Trend Analysis</h2>
+                    <p>Track and analyze allergen trends over time with our powerful analytics tools.</p>
+                    <ul class="feature-list">
+                        <li>Historical data analysis</li>
+                        <li>Predictive insights</li>
+                        <li>Custom reporting</li>
+                    </ul>
+                </div>
+                <div class="feature-image">
+                    <img src="https://via.placeholder.com/500x350" alt="Trend Analysis">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to experience Allernmap?</h2>
+            <p>Join thousands of researchers and healthcare professionals using our platform.</p>
+            <a href="signup.html" class="btn-primary">Start Your Free Trial</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>Allernmap</h3>
+                    <p>Advanced tools for allergen prediction and analysis powered by AI.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="../index.html">Home</a>
+                    <a href="features.html">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p>Email: info@allernmap.com</p>
+                    <p>Phone: (123) 456-7890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Allernmap. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/geometric-animations.js"></script>
+</body>
+</html>

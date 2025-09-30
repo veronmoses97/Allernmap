@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AllerMap Dashboard - Access Advanced Allergen Analysis Features">
+    <title>Dashboard - AllerMap</title>
+    
+    <!-- Preload critical CSS -->
+    <link rel="preload" href="../css/critical.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/critical.css"></noscript>
+    
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Load non-critical CSS asynchronously -->
+    <link rel="preload" href="../css/styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="../css/styles.css"></noscript>
+    
+    <!-- Load Font Awesome asynchronously -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
+    
+    <!-- Load Google Fonts asynchronously -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
+    
+    <!-- Load auth check first -->
+    <script src="../js/auth-check.js"></script>
+    <!-- Load animation script with low priority -->
+    <script defer src="../js/animations.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="dashboard.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                AllerMap
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="protein-analysis.html" class="nav-link">Analysis</a>
+                <a href="community.html" class="nav-link">Community</a>
+                <button class="btn btn-secondary" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="geometric-bg">
+            <div class="cube-pattern left" id="leftPattern"></div>
+            <div class="cube-pattern right" id="rightPattern"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-subtitle">Welcome Back</div>
+                    <h1 class="hero-title">
+                        Explore powerful
+                        allergen analysis
+                        <span style="color: #718096;">features</span>
+                    </h1>
+                    <div class="accent-line"></div>
+                    <p class="hero-description">
+                        Access our comprehensive suite of machine learning tools for protein analysis, allergen prediction, and regional food safety assessment. Start your analysis journey with cutting-edge computational biology.
+                    </p>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="cubes-grid" id="cubesGrid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview Section -->
+    <section class="about-section" id="features-overview">
+        <div class="floating-elements">
+            <div class="floating-circle small"></div>
+            <div class="floating-circle medium"></div>
+            <div class="floating-circle large"></div>
+        </div>
+        
+        <div class="container">
+            <div class="about-content">
+                <div class="about-subtitle">AllerMap Features</div>
+                <h2 class="about-title">
+                    Advanced tools designed to revolutionize allergen research and food safety analysis
+                </h2>
+                <p class="about-description">
+                    Our platform offers four core features that combine machine learning, protein analysis, regional data, and community collaboration to provide comprehensive allergen insights. Each tool is designed to meet specific research and industry needs.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll-based Features Section -->
+    <section class="scroll-features" id="features">
+        <div class="container">
+            <div class="features-intro">
+                <h2 class="section-title">Discover Our Features</h2>
+                <p class="about-description">
+                    Scroll down to explore our powerful analysis tools designed for modern allergen research
+                </p>
+            </div>
+        </div>
+
+        <!-- Feature 1: Protein Sequence Analysis -->
+        <div class="feature-section" data-feature="protein-analysis">
+            <div class="container">
+                <div class="feature-content">
+                    <div class="feature-text">
+                        <div class="feature-badge">AI Powered</div>
+                        <h3 class="feature-title">Protein Sequence Analysis</h3>
+                        <p class="feature-description">
+                            Upload protein sequences and get detailed allergenicity predictions using our advanced machine learning models. Analyze amino acid patterns, structural motifs, and cross-reactivity potential with comprehensive reporting and real-time results.
+                        </p>
+                        <div class="feature-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span>95% Accuracy</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Real-time Analysis</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-dna"></i>
+                                <span>Advanced ML Models</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary feature-btn" onclick="navigateToFeature('protein-analysis')">
+                            <i class="fas fa-play"></i>
+                            Start Analysis
+                        </button>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="feature-image-placeholder">
+                            <img src="../images/protein-analysis.jpg" alt="Protein Analysis Visualization" class="feature-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 2: Regional Food Analysis -->
+        <div class="feature-section alternate" data-feature="regional-analysis">
+            <div class="container">
+                <div class="feature-content">
+                    <div class="feature-visual">
+                        <div class="feature-image-placeholder regional">
+                            <img src="../images/regional-analysis.jpg" alt="Regional Mapping Interface" class="feature-image">
+                        </div>
+                    </div>
+                    <div class="feature-text">
+                        <div class="feature-badge regional">Geographic Data</div>
+                        <h3 class="feature-title">Regional Food Analysis</h3>
+                        <p class="feature-description">
+                            Explore allergen patterns across different regions in India. Analyze local food crops, traditional diets, and population-specific allergen prevalence with interactive maps and comprehensive regional reports.
+                        </p>
+                        <div class="feature-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-globe-asia"></i>
+                                <span>28 States Covered</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-database"></i>
+                                <span>1000+ Foods</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-map"></i>
+                                <span>Interactive Maps</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary feature-btn" onclick="navigateToFeature('regional-analysis')">
+                            <i class="fas fa-map"></i>
+                            Explore Regions
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 3: Batch Processing -->
+        <div class="feature-section" data-feature="batch-processing">
+            <div class="container">
+                <div class="feature-content">
+                    <div class="feature-text">
+                        <div class="feature-badge batch">High Throughput</div>
+                        <h3 class="feature-title">Batch Processing</h3>
+                        <p class="feature-description">
+                            Process multiple protein sequences simultaneously with our high-throughput analysis pipeline. Perfect for research institutions and food companies analyzing large datasets with automated workflows and comprehensive reporting.
+                        </p>
+                        <div class="feature-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-rocket"></i>
+                                <span>1000+ Sequences</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-download"></i>
+                                <span>CSV Export</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-cogs"></i>
+                                <span>Automated Pipeline</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary feature-btn" onclick="navigateToFeature('batch-processing')">
+                            <i class="fas fa-upload"></i>
+                            Upload Dataset
+                        </button>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="feature-image-placeholder batch">
+                            <img src="../images/batch-processing.jpg?v=3" alt="Batch Processing Dashboard" class="feature-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 4: Community & Contributions -->
+        <div class="feature-section alternate" data-feature="community">
+            <div class="container">
+                <div class="feature-content">
+                    <div class="feature-visual">
+                        <div class="feature-image-placeholder community">
+                            <img src="../images/community.jpg" alt="Community Forum" class="feature-image">
+                        </div>
+                    </div>
+                    <div class="feature-text">
+                        <div class="feature-badge community">Collaborative</div>
+                        <h3 class="feature-title">Community & Contributions</h3>
+                        <p class="feature-description">
+                            Join our global community of researchers and contribute to allergen discovery. Report new findings, suggest allergens for curation, and collaborate with experts worldwide to advance food safety research.
+                        </p>
+                        <div class="feature-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i>
+                                <span>Active Community</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Suggest Allergens</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-comments"></i>
+                                <span>Discussion Forum</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary feature-btn" onclick="navigateToFeature('community')">
+                            <i class="fas fa-users"></i>
+                            Join Community
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions Section -->
+    <section class="about-section" id="quick-actions" style="background: white;">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-subtitle">Quick Actions</div>
+                <h2 class="about-title">
+                    Start your analysis
+                    in seconds
+                </h2>
+                <div class="accent-line" style="margin: 32px auto;"></div>
+                <p class="about-description">
+                    Jump right into analysis with our streamlined workflows. Whether you're analyzing a single protein or conducting comprehensive regional studies, our tools are designed for efficiency and accuracy.
+                </p>
+                <div style="margin-top: 32px;">
+                    <button class="btn btn-primary" onclick="navigateToFeature('protein-analysis')">Start Analysis</button>
+                    <button class="btn btn-secondary" style="margin-left: 16px;" onclick="showTutorial()">View Tutorial</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AllerMap</h4>
+                    <p>Advanced tools for allergen prediction and analysis powered by machine learning and computational biology.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <a href="protein-analysis.html">Protein Analysis</a><br>
+                    <a href="batch-processing.html">Batch Processing</a><br>
+                    <a href="community.html">Community</a><br>
+                    <a href="#">API Documentation</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Account</h4>
+                    <a href="dashboard.html">Dashboard</a><br>
+                    <a href="#" onclick="logout()">Logout</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AllerMap. All rights reserved.</p>
+                <div style="margin-top: 16px;">
+                    <a href="#" style="margin-right: 16px;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="margin-right: 16px;"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/geometric-animations.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

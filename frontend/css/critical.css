@@ -1,0 +1,50 @@
+/* Critical CSS - Load this in the head */
+:root {
+    --primary-color: #1a202c;
+    --accent-color: #ffd700;
+    --accent-green: #38a169;
+    --white: #ffffff;
+    --light-bg: #f8fafc;
+}
+
+/* Base styles for protein animation container */
+.protein-card .protein-image {
+    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+}
+
+/* Initial state of the animation */
+.protein-animation {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    opacity: 0;
+    transform: translateZ(0);
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Apply fade-in after page load */
+.loaded .protein-animation {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Fallback for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .protein-animation * {
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    .protein-animation {
+        opacity: 1;
+    }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "allermap-frontend",
+  "version": "1.0.0",
+  "description": "AllerMap Frontend - Modern web application for allergen prediction and analysis",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -o",
+    "dev": "npx http-server . -p 3000 -o -c-1",
+    "serve": "python -m http.server 3000",
+    "serve-php": "php -S localhost:3000"
+  },
+  "keywords": [
+    "allergen",
+    "prediction",
+    "healthcare",
+    "research",
+    "frontend",
+    "web-app"
+  ],
+  "author": "AllerMap Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/allermap/frontend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/allermap/frontend/issues"
+  },
+  "homepage": "https://allermap.com"
+}

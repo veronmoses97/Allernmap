@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AllerMap - Advanced Food Allergen Analysis Platform">
+    <title>AllerMap - Food Allergen Analysis Platform</title>
+    
+    <!-- Preload critical CSS -->
+    <link rel="preload" href="css/critical.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="css/critical.css"></noscript>
+    
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Load non-critical CSS asynchronously -->
+    <link rel="preload" href="css/styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="css/styles.css"></noscript>
+    
+    <!-- Load Font Awesome asynchronously -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"></noscript>
+    
+    <!-- Load Google Fonts asynchronously -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
+    
+    <!-- Load animation script with low priority -->
+    <script defer src="js/animations.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-dna"></i>
+                </div>
+                AllerMap
+            </a>
+            <div class="nav-links">
+                <a href="#technology" class="active">Technology</a>
+                <a href="#about">About</a>
+                <a href="pages/login.html" class="btn btn-secondary">Login</a>
+                <a href="pages/signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="geometric-bg">
+            <div class="cube-pattern left" id="leftPattern"></div>
+            <div class="cube-pattern right" id="rightPattern"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-subtitle">Machine Learning</div>
+                    <h1 class="hero-title">
+                        Predicting better
+                        allergens with
+                        advanced
+                        <span style="color: #718096;">modeling</span>
+                    </h1>
+                    <div class="accent-line"></div>
+                    <p class="hero-description">
+                        Our ML platform analyzes protein sequences to predict allergenic potential, helping researchers and healthcare professionals make informed decisions about food safety and therapeutic development.
+                    </p>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="cubes-grid" id="cubesGrid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="floating-elements">
+            <div class="floating-circle small"></div>
+            <div class="floating-circle medium"></div>
+            <div class="floating-circle large"></div>
+        </div>
+        
+        <div class="container">
+            <div class="about-content">
+                <div class="about-subtitle">About AllerMap</div>
+                <h2 class="about-title">
+                    We've merged biology and computer science to build a model of the immune system and engineer
+                </h2>
+                <p class="about-description">
+                    better allergen prediction tools. Our platform combines cutting-edge machine learning with deep biological understanding to revolutionize how we identify and analyze allergenic proteins, making food safety and medical research more precise and accessible.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Allergen Analysis Section -->
+    <section class="team-section" id="allergens">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">Regional Food Allergen Analysis</h2>
+                <p class="about-description">
+                    Understanding regional food patterns and their allergenic potential across different states in India
+                </p>
+            </div>
+            
+            <div class="team-grid">
+                <!-- Tamil Nadu State -->
+                <div class="team-card state-card">
+                    <div class="team-image state-image">
+                        <img src="images/tamilnadu_temple.jpg" alt="Tamil Nadu Temple" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="state-overlay">
+                            <h4>Tamil Nadu</h4>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Rice (Paddy)</h3>
+                        <div class="team-role">Primary Food Crop</div>
+                        <p class="team-description">
+                            Rice is the staple food of Tamil Nadu, cultivated extensively across the state. Our analysis focuses on rice protein allergenicity, particularly focusing on storage proteins like glutelin and prolamin that may trigger allergic reactions in sensitive individuals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Protein Structure Center -->
+                <div class="team-card protein-card">
+                    <div class="team-image protein-image">
+                        <div class="protein-animation">
+                            <div class="molecular-structure">
+                                <!-- Central Core -->
+                                <div class="protein-core">
+                                    <div class="core-particle"></div>
+                                </div>
+                                
+                                <!-- Orbiting Molecules -->
+                                <div class="orbit-container orbit-1">
+                                    <div class="molecule mol-1">
+                                        <div class="atom-group">
+                                            <div class="atom primary"></div>
+                                            <div class="atom secondary"></div>
+                                            <div class="atom tertiary"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="orbit-container orbit-2">
+                                    <div class="molecule mol-2">
+                                        <div class="atom-group">
+                                            <div class="atom primary"></div>
+                                            <div class="atom secondary"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="orbit-container orbit-3">
+                                    <div class="molecule mol-3">
+                                        <div class="atom-group">
+                                            <div class="atom primary"></div>
+                                            <div class="atom secondary"></div>
+                                            <div class="atom tertiary"></div>
+                                            <div class="atom quaternary"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Energy Waves -->
+                                <div class="energy-waves">
+                                    <div class="wave wave-1"></div>
+                                    <div class="wave wave-2"></div>
+                                    <div class="wave wave-3"></div>
+                                    <div class="wave wave-4"></div>
+                                </div>
+                                
+                                <!-- Floating Particles -->
+                                <div class="floating-particles">
+                                    <div class="particle p-1"></div>
+                                    <div class="particle p-2"></div>
+                                    <div class="particle p-3"></div>
+                                    <div class="particle p-4"></div>
+                                    <div class="particle p-5"></div>
+                                    <div class="particle p-6"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Protein Analysis</h3>
+                        <div class="team-role">Molecular Structure</div>
+                        <p class="team-description">
+                            Advanced sequence analysis to identify allergenic epitopes. Our ML algorithms analyze protein folding patterns, binding sites, and structural similarities to known allergens for accurate prediction.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Punjab State -->
+                <div class="team-card state-card">
+                    <div class="team-image state-image">
+                        <img src="images/punjab_golden_temple.jpg" alt="Golden Temple Punjab" style="width: 100%; height: 100%; object-fit: cover;">
+                        <div class="state-overlay">
+                            <h4>Punjab</h4>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3 class="team-name">Maize (Corn)</h3>
+                        <div class="team-role">Primary Food Crop</div>
+                        <p class="team-description">
+                            Maize is a major crop in Punjab, known for its high yield and nutritional value. We analyze maize proteins including zeins and globulins for potential allergenicity, helping farmers and food processors ensure safety in the supply chain.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="about-section" id="technology" style="background: white;">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-subtitle">Our Technology</div>
+                <h2 class="about-title">
+                    Advanced algorithms for
+                    allergen prediction
+                </h2>
+                <div class="accent-line" style="margin: 32px auto;"></div>
+                <p class="about-description">
+                    AllerMap uses state-of-the-art machine learning models trained on comprehensive protein databases to predict allergenic potential with unprecedented accuracy. Our platform integrates sequence analysis, structural modeling, and immunological data to provide researchers with powerful tools for allergen identification and risk assessment.
+                </p>
+                <div style="margin-top: 32px;">
+                    <a href="pages/signup.html" class="btn btn-primary">Get Started</a>
+                    <a href="pages/features.html" class="btn btn-secondary" style="margin-left: 16px;">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="geometric-bg">
+            <div class="cube-pattern left" id="newsletterPattern"></div>
+            <div class="cube-pattern right" id="newsletterPatternRight"></div>
+        </div>
+        
+        <div class="container">
+            <div class="newsletter-content">
+                <h3 class="newsletter-title">Stay updated with AllerMap research</h3>
+                <p class="newsletter-description">
+                    Get the latest insights on allergen prediction and advances in computational biology
+                </p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Email" required>
+                    <button type="submit" class="newsletter-btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AllerMap</h4>
+                    <p>Advanced tools for allergen prediction and analysis powered by machine learning and computational biology.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Research</h4>
+                    <a href="#">Publications</a><br>
+                    <a href="#allergens">Regional Analysis</a><br>
+                    <a href="#">API Documentation</a><br>
+                    <a href="#">Open Source</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a><br>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AllerMap. All rights reserved.</p>
+                <div style="margin-top: 16px;">
+                    <a href="#" style="margin-right: 16px;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="margin-right: 16px;"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/geometric-animations.js"></script>
+</body>
+</html>
